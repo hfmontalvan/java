@@ -28,10 +28,16 @@ public class TestPlato {
 		
 		System.out.println("======OBJETO PLATO 3======");
 		Plato platoC = new Plato();
+		System.out.println("Nombre: " + platoC.nombre);
+		System.out.println("Tipo: " + platoC.tipo);
+		System.out.println("Precio: " + platoC.precio);
+		System.out.println("Disponible: " + platoC.disponible);
+		System.out.println("");
 		platoC.nombre = "FRITADA";
 		platoC.tipo = "A LA CARTA";
 		platoC.precio = 15;
 		platoC.disponible = false;
+		System.out.println("VALORES ASIGNADOS A LOS ATRIBUTOS");	
 		System.out.println("Nombre: " + platoC.nombre);
 		System.out.println("Tipo: " + platoC.tipo);
 		System.out.println("Precio: " + platoC.precio);
