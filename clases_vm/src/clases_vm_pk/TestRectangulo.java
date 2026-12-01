@@ -22,8 +22,6 @@ public class TestRectangulo {
 		rect2.setBase(5);
 		double resultadoPerimetro1 = rect2.calcularPerimetro();
 		System.out.println("EL perimetro es: " + resultadoPerimetro1);
-		
-		
+	
 	}
-
 }
