@@ -9,45 +9,45 @@ public class VehiculoTest {
 		v = new Vehiculo();
 		
 		System.out.println("=====Vehiculo 1 Creado=====");
-		System.out.println("Anio: " + v.anio);
-		System.out.println("Marca: " + v.marca);
-		System.out.println("Modelo: " + v.modelo);
+		System.out.println("Anio: " + v.getAnio());
+		System.out.println("Marca: " + v.getMarca());
+		System.out.println("Modelo: " + v.getModelo());
 		
 		System.out.println("Vehiculo 1 = Valores asignados");
-		v.anio = "2012";
-		v.marca = "TOYOTA";
-		v.modelo = "YARIS";
+		v.setAnio("2022");
+		v.setMarca("TOYOTA");
+		v.setModelo("YARIS");
 		
-		System.out.println("Anio: " + v.anio);
-		System.out.println("Marca: " + v.marca);
-		System.out.println("Modelo: " + v.modelo);	
+		System.out.println("Anio: " + v.getAnio());
+		System.out.println("Marca: " + v.getMarca());
+		System.out.println("Modelo: " + v.getModelo());
 	
 			
 		System.out.println("=====Vehiculo 2 Creado=====");
 		
 		Vehiculo v1;
 		v1 = new Vehiculo();
+
+		v1.setAnio("2026");
+		v1.setMarca("KIA");
+		v1.setModelo("CERATO");
 		
-		v1.anio = "2026";
-		v1.marca = "kia";
-		v1.modelo = "cerato";
-		
-		System.out.println("Anio: " + v1.anio);
-		System.out.println("Marca: " + v1.marca);
-		System.out.println("Modelo: " + v1.modelo);	
+		System.out.println("Anio: " + v.getAnio());
+		System.out.println("Marca: " + v.getMarca());
+		System.out.println("Modelo: " + v.getModelo());
 		
 	
 		System.out.println("=======Vehiculo 3 Creado=======");
 		
 		Vehiculo v2 = new Vehiculo();
 		
-		v2.anio = "2027";
-		v2.marca = "HYNDAY";
-		v2.modelo = "TUCSON";
-		
-		System.out.println("Anio: " + v2.anio);
-		System.out.println("Marca: " + v2.marca);
-		System.out.println("Modelo: " + v2.modelo);	
+		v2.setAnio("2027");
+		v2.setMarca("HYNDAY");
+		v2.setModelo("TUCSON");
+
+		System.out.println("Anio: " + v.getAnio());
+		System.out.println("Marca: " + v.getMarca());
+		System.out.println("Modelo: " + v.getModelo());
 		
 	}
 
