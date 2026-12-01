@@ -2,7 +2,7 @@ package clases_vm_pk;
 
 public class Cuadrado {
 	
-	double lado;
+	private double lado;
 	
 	public double calcularArea() {
 		double area=lado*lado;
@@ -12,6 +12,14 @@ public class Cuadrado {
 	public double calcularPerimetro() {
 		double perimetro = 4 * lado;
 		return perimetro;
+	}
+
+	public double getLado() {
+		return lado;
+	}
+
+	public void setLado(double lado) {
+		this.lado = lado;
 	}
 	
 }
