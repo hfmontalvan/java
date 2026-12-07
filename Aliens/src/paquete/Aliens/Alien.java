@@ -90,4 +90,48 @@ public class Alien {
 
 	    System.out.println("-------------------------");
 	}
+	
+	public boolean agregarBrazos(int cantidad) {
+
+	    // Calculamos las extremidades actuales
+	    int totalExtremidades = numeroBrazos + numeroPies;
+
+	    // Verificamos que la cantidad sea positiva
+	    // y que no supere el espacio disponible
+	    if (cantidad > 0 && cantidad <= 10 - totalExtremidades) {
+
+	        // Incrementamos el número de brazos
+	        this.numeroBrazos = this.numeroBrazos + cantidad;
+
+	        // Operación exitosa
+	        return true;
+
+	    } else {
+
+	        // Operación rechazada
+	        return false;
+	    }
+	}
+	
+	public boolean agregarPiernas(int cantidad) {
+
+	    // Calculamos las extremidades actuales
+	    int totalExtremidades = numeroBrazos + numeroPies;
+
+	    // Validamos que no se supere el máximo permitido
+	    if (cantidad > 0 && cantidad <= 10 - totalExtremidades) {
+
+	        // Incrementamos el número de piernas
+	        this.numeroPies = this.numeroPies + cantidad;
+
+	        // Operación exitosa
+	        return true;
+
+	    } else {
+
+	        // Operación rechazada
+	        return false;
+	    }
+	}
+	
 }
