@@ -1,0 +1,93 @@
+package paquete.Aliens;
+
+public class Alien {
+	private int tamanio;
+	private String color;
+	private int numeroOjos;
+	private int numeroBrazos;
+	private int numeroPies;
+	private double precioExtremidad;
+	private double precioOjo;
+	private double precioCuerpo;
+	
+	public Alien(int tamanio, String color) {
+
+	    // Validamos el tamaño mínimo
+	    if (tamanio < 5) {
+
+	        this.tamanio = 5;
+
+	    // Validamos el tamaño máximo
+	    } else if (tamanio > 30) {
+
+	        this.tamanio = 30;
+
+	    } else {
+
+	        // El tamaño recibido es válido
+	        this.tamanio = tamanio;
+	    }
+
+	    // Asignamos el color recibido al atributo
+	    this.color = color;
+
+	    // El Alien inicialmente no tiene extremidades ni ojos
+	    this.numeroOjos = 0;
+	    this.numeroBrazos = 0;
+	    this.numeroPies = 0;
+
+	    // Calculamos los precios utilizando el tamaño validado
+	    this.precioCuerpo = this.tamanio * 0.20;
+	    this.precioExtremidad = this.tamanio * 0.10;
+	    this.precioOjo = this.tamanio * 0.05;
+	}
+
+	public int getTamanio() {
+		return tamanio;
+	}
+
+	public String getColor() {
+		return color;
+	}
+
+	public int getNumeroOjos() {
+		return numeroOjos;
+	}
+
+	public int getNumeroBrazos() {
+		return numeroBrazos;
+	}
+
+	public int getNumeroPies() {
+		return numeroPies;
+	}
+
+	public double getPrecioExtremidad() {
+		return precioExtremidad;
+	}
+
+	public double getPrecioOjo() {
+		return precioOjo;
+	}
+
+	public double getPrecioCuerpo() {
+		return precioCuerpo;
+	}
+	
+	public void imprimir() {
+
+	    // Mostramos las características del objeto
+	    System.out.println("Tamaño: " + tamanio + " cm");
+	    System.out.println("Color: " + color);
+	    System.out.println("Número de ojos: " + numeroOjos);
+	    System.out.println("Número de brazos: " + numeroBrazos);
+	    System.out.println("Número de pies: " + numeroPies);
+
+	    // Mostramos los precios calculados
+	    System.out.println("Precio cuerpo: $" + precioCuerpo);
+	    System.out.println("Precio extremidad: $" + precioExtremidad);
+	    System.out.println("Precio ojo: $" + precioOjo);
+
+	    System.out.println("-------------------------");
+	}
+}
