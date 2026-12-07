@@ -10,8 +10,12 @@ public class Alien {
 	private double precioOjo;
 	private double precioCuerpo;
 	
+	private double precioTotal;
+	
 	public Alien(int tamanio, String color) {
 
+		this.precioTotal = 0;
+		
 	    // Validamos el tamaño mínimo
 	    if (tamanio < 5) {
 
@@ -74,6 +78,11 @@ public class Alien {
 		return precioCuerpo;
 	}
 	
+	// Permite consultar el precio total del objeto
+	public double getPrecioTotal() {
+	    return precioTotal;
+	}
+	
 	public void imprimir() {
 
 	    // Mostramos las características del objeto
@@ -88,6 +97,8 @@ public class Alien {
 	    System.out.println("Precio extremidad: $" + precioExtremidad);
 	    System.out.println("Precio ojo: $" + precioOjo);
 
+	    System.out.println("Precio total: $" + precioTotal);
+	    
 	    System.out.println("-------------------------");
 	}
 	
@@ -103,6 +114,9 @@ public class Alien {
 	        // Incrementamos el número de brazos
 	        this.numeroBrazos = this.numeroBrazos + cantidad;
 
+	        //recalculamos el precio total
+	        calcularPrecioTotal();
+	        
 	        // Operación exitosa
 	        return true;
 
@@ -124,6 +138,9 @@ public class Alien {
 	        // Incrementamos el número de piernas
 	        this.numeroPies = this.numeroPies + cantidad;
 
+	     // Recalculamos el precio total
+	        calcularPrecioTotal();
+	        
 	        // Operación exitosa
 	        return true;
 
@@ -134,4 +151,52 @@ public class Alien {
 	    }
 	}
 	
+	public boolean agregarOjos(int cantidad) {
+
+	    // Variable local para almacenar el límite de ojos
+	    int limiteOjos;
+
+	    // Determinamos el límite según el tamaño del Alien
+	    if (tamanio <= 10) {
+
+	        limiteOjos = 3;
+
+	    } else if (tamanio <= 20) {
+
+	        limiteOjos = 5;
+
+	    } else {
+
+	        limiteOjos = 7;
+	    }
+
+	    // Validamos la cantidad solicitada y los ojos disponibles
+	    if (cantidad > 0 && cantidad <= limiteOjos - numeroOjos) {
+
+	        // Actualizamos el atributo del objeto
+	        this.numeroOjos = this.numeroOjos + cantidad;
+
+	        // Recalculamos el precio total
+	        calcularPrecioTotal();
+	        
+	        // Operación exitosa
+	        return true;
+
+	    } else {
+
+	        // Operación rechazada
+	        return false;
+	    }
+	}
+	
+	private void calcularPrecioTotal() {
+
+	    // Calculamos el número total de extremidades
+	    int totalExtremidades = numeroBrazos + numeroPies;
+
+	    // Calculamos el precio total del objeto
+	    this.precioTotal = precioCuerpo
+	            + (totalExtremidades * precioExtremidad)
+	            + (numeroOjos * precioOjo);
+	}
 }
