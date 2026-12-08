@@ -1,0 +1,8 @@
+# Configuración interna del workspace de Eclipse
+.metadata/
+
+# Directorios de compilación
+bin/
+
+# Archivos compilados de Java
+*.class

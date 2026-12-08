@@ -1,0 +1,6 @@
+# Directorios de compilación
+bin/
+
+.settings/
+.project
+.classpath
