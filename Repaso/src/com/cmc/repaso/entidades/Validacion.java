@@ -8,6 +8,5 @@ public class Validacion {
 		}else {
 			return false;
 		}
-		
 	}
 }
