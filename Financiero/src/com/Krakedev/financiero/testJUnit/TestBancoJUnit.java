@@ -159,4 +159,89 @@ public class TestBancoJUnit {
         assertEquals(0.0, cuenta.getSaldoActual(), 0.001);
     }
     
+    @Test
+    public void testTransferenciaExitosa() {
+
+        Banco banco = new Banco();
+
+        // Creamos dos objetos de tipo Cuenta
+        Cuenta origen = new Cuenta("1000");
+        Cuenta destino = new Cuenta("1001");
+
+        // Establecemos los saldos iniciales
+        origen.setSaldoActual(500);
+        destino.setSaldoActual(200);
+
+        // Ejecutamos la transferencia
+        boolean resultado = banco.transferir(100, origen, destino);
+
+        // Verificamos que la transferencia fue exitosa
+        assertTrue(resultado);
+
+        // Verificamos los saldos finales
+        assertEquals(400.0, origen.getSaldoActual(), 0.001);
+        assertEquals(300.0, destino.getSaldoActual(), 0.001);
+    }
+    
+    @Test
+    public void testTransferenciaSaldoInsuficiente() {
+
+        Banco banco = new Banco();
+
+        Cuenta origen = new Cuenta("1000");
+        Cuenta destino = new Cuenta("1001");
+
+        origen.setSaldoActual(50);
+        destino.setSaldoActual(200);
+
+        // Intentamos transferir más dinero del disponible
+        boolean resultado = banco.transferir(100, origen, destino);
+
+        // La transferencia debe ser rechazada
+        assertFalse(resultado);
+
+        // Los saldos no deben modificarse
+        assertEquals(50.0, origen.getSaldoActual(), 0.001);
+        assertEquals(200.0, destino.getSaldoActual(), 0.001);
+    }
+    
+    @Test
+    public void testTransferenciaMontoNegativo() {
+
+        Banco banco = new Banco();
+
+        Cuenta origen = new Cuenta("1000");
+        Cuenta destino = new Cuenta("1001");
+
+        origen.setSaldoActual(500);
+        destino.setSaldoActual(200);
+
+        boolean resultado = banco.transferir(-100, origen, destino);
+
+        assertFalse(resultado);
+
+        assertEquals(500.0, origen.getSaldoActual(), 0.001);
+        assertEquals(200.0, destino.getSaldoActual(), 0.001);
+    }
+    
+    @Test
+    public void testTransferenciaMontoCero() {
+
+        Banco banco = new Banco();
+
+        Cuenta origen = new Cuenta("1000");
+        Cuenta destino = new Cuenta("1001");
+
+        origen.setSaldoActual(500);
+        destino.setSaldoActual(200);
+
+        boolean resultado = banco.transferir(0, origen, destino);
+
+        assertFalse(resultado);
+
+        assertEquals(500.0, origen.getSaldoActual(), 0.001);
+        assertEquals(200.0, destino.getSaldoActual(), 0.001);
+    }
+    
+    
 }

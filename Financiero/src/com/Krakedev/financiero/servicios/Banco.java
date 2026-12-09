@@ -90,4 +90,19 @@ public class Banco {
         }
     }
     
+    public boolean transferir(double monto, Cuenta origen, Cuenta destino) {
+
+        // Primero intentamos retirar el dinero de la cuenta origen
+        if (retirar(monto, origen)) {
+
+            // Si el retiro fue exitoso, depositamos en la cuenta destino
+            depositar(monto, destino);
+
+            return true;
+        }
+
+        // Si el retiro falló, no realizamos la transferencia
+        return false;
+    }
+    
 }
