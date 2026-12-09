@@ -41,4 +41,53 @@ public class Banco {
         // Retornar la cuenta creada
         return cuenta;
     }
+    
+    public boolean depositar(double monto, Cuenta cuenta) {
+
+        // Validar que el monto sea mayor a cero
+        if (monto > 0) {
+
+            // Obtener el saldo actual de la cuenta
+            double saldo = cuenta.getSaldoActual();
+
+            // Sumar el monto del depósito
+            saldo = saldo + monto;
+
+            // Actualizar el saldo de la cuenta
+            cuenta.setSaldoActual(saldo);
+
+            // Depósito exitoso
+            return true;
+
+        } else {
+
+            // Depósito rechazado
+            return false;
+        }
+    }
+    
+    public boolean retirar(double monto, Cuenta cuenta) {
+
+        // Validar el monto y el saldo disponible
+        if (monto > 0 && monto <= cuenta.getSaldoActual()) {
+
+            // Obtener el saldo actual
+            double saldo = cuenta.getSaldoActual();
+
+            // Restar el monto del retiro
+            saldo = saldo - monto;
+
+            // Actualizar el saldo de la cuenta
+            cuenta.setSaldoActual(saldo);
+
+            // Retiro exitoso
+            return true;
+
+        } else {
+
+            // Retiro rechazado
+            return false;
+        }
+    }
+    
 }
