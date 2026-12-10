@@ -11,7 +11,7 @@ public class TestToString {
 			
 		System.out.println(p); //internamente se llama al metodo toString*/
 
-		Hija hija1 = new Hija(9,9);
+		Hija hija1 = new Hija("MARIA",9,9);
 		System.out.println(hija1); //internamente se llama al metodo toString*/
 
 	}

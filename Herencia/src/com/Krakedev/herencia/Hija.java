@@ -2,8 +2,9 @@ package com.Krakedev.herencia;
 
 public class Hija extends Padre{
 	
-	public Hija(int virtudes, int defectos) {
-		super(virtudes, defectos);
+	//Constructor nuevo
+	public Hija(String nombre, int virtudes, int defectos) {
+		super(nombre, defectos, virtudes);
 	}
 	
 	public void escucharBudBunny() {
@@ -11,14 +12,17 @@ public class Hija extends Padre{
 
 	}
 
-	@Override
-	public String toString() {
-		return "Hija [toString()=" + super.toString() + ", getDefectos()=" + getDefectos() + ", getVirtudes()="
-				+ getVirtudes() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + "]";
-	}
+    // Sobrescritura del método toString()
+    @Override
+    public String toString() {
+
+        return "Hija [" + super.toString() + "]";
+    }
+}
+
 	//constructor vacio 
 	/*public Hija() {
 		super(); //Super llama al constructor vacio de la clase Padre
 	}*/
 	
-}
+

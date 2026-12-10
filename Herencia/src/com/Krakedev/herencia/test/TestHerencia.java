@@ -6,7 +6,7 @@ public class TestHerencia {
 
 	public static void main(String[] args) {
 		
-		Hija hija1 = new Hija(7,7);
+		Hija hija1 = new Hija("CARLOS",7,7);
 		hija1.setVirtudes(6);
 		hija1.setDefectos(2);
 		hija1.imprimir();
