@@ -105,4 +105,13 @@ public class Banco {
         return false;
     }
     
+    public boolean cobrarMantenimiento(Cuenta c1, double montoaCobrar){
+    	if (montoaCobrar > 0 && c1.getSaldoActual() >= montoaCobrar) {
+    		double varible = c1.getSaldoActual() - montoaCobrar;
+    		return true;
+    	}else {
+    		return false;
+    	}
+    }
+    
 }

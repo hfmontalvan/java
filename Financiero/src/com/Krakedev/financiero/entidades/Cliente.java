@@ -4,11 +4,13 @@ public class Cliente {
 	private String cedula;
 	private String nombre;
 	private String apellido;
+	private Direccion direccionDomicilio;
 	
-	public Cliente(String cedula, String nombre, String apellido) {
+	public Cliente(String cedula, String nombre, String apellido, Direccion direccionDomicilio) {
 		this.cedula = cedula;
 		this.nombre = nombre;
 		this.apellido = apellido;
+		this.direccionDomicilio = direccionDomicilio;
 	}
 	
 	public Cliente() {
